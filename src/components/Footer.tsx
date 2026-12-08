@@ -10,6 +10,27 @@ export const Footer = () => {
           <p className="text-base text-brand/60 font-normal">
             Desenvolvido com elegância e atenção aos detalhes
           </p>
+          <p className="text-[11px] sm:text-xs text-muted-foreground/60 font-light">
+            Modelo 3D da seção inicial:{" "}
+            <a
+              href="https://sketchfab.com/3d-models/female-head-textured-e774147bf2224e6f83ec89f67ec2ecb6"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-foreground transition-smooth"
+            >
+              "Female Head Textured"
+            </a>{" "}
+            por Alexander Antipov, licença{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-foreground transition-smooth"
+            >
+              CC BY 4.0
+            </a>{" "}
+            (modificado: texturas removidas, cabelo e efeito de holograma adicionados).
+          </p>
         </div>
       </div>
     </footer>
