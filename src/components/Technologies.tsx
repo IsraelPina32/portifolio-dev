@@ -1,16 +1,18 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Code2, FileType, FileJson, Code, Server, Database, Container } from "lucide-react";
+import { Code2, FileType, FileJson, Code, Server, Database, Container, Coffee, Cloud } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 const technologies: { name: string; category: string; icon: LucideIcon }[] = [
   { name: "React", category: "Frontend", icon: Code2 },
   { name: "TypeScript", category: "Language", icon: FileType },
   { name: "JavaScript", category: "Language", icon: FileJson },
+  { name: "Java", category: "Backend", icon: Coffee },
   { name: "Python", category: "Backend", icon: Code },
   { name: "Express.js", category: "Backend", icon: Server },
   { name: "SQL", category: "Database", icon: Database },
   { name: "Docker", category: "DevOps", icon: Container },
+  { name: "AWS", category: "Cloud", icon: Cloud },
 ];
 
 export const Technologies = () => {
