@@ -4,10 +4,13 @@ import { useState, useEffect, useRef } from "react";
 import { MatrixRain } from "@/components/MatrixRain";
 import { HologramAndroid } from "@/components/HologramAndroid";
 import { LightCurtain } from "@/components/LightCurtain";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { useLanguage } from "@/i18n/useLanguage";
 
 export const Hero = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -40,6 +43,9 @@ export const Hero = () => {
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-foreground/20 to-transparent z-10" />
       <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-foreground/20 to-transparent z-10" />
 
+      {/* Seletor de idioma (canto esquerdo) */}
+      <LanguageToggle className="absolute top-5 left-4 sm:top-6 sm:left-6 lg:left-8 z-20 animate-fade-in" />
+
       <div className="relative z-10 max-w-6xl w-full flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12">
         {/* Androide */}
         <div className="w-48 sm:w-60 lg:w-[22rem] xl:w-[26rem] shrink-0 lg:order-2 animate-fade-in">
@@ -69,13 +75,13 @@ export const Hero = () => {
               className="text-xl sm:text-2xl md:text-3xl text-foreground/80 font-light tracking-wide animate-fade-in"
               style={{ animationDelay: "0.5s" }}
             >
-              Full Stack Developer
+              {t.hero.role}
             </p>
             <p
               className="text-sm sm:text-base md:text-lg text-foreground/60 font-light animate-fade-in"
               style={{ animationDelay: "0.7s" }}
             >
-              Belém, PA
+              {t.hero.location}
             </p>
           </div>
 
@@ -112,7 +118,7 @@ export const Hero = () => {
               size="icon"
               className="rounded-full border-foreground/30 hover:border-foreground hover:bg-foreground hover:text-background transition-smooth active:scale-90 shadow-apple"
             >
-              <a href="mailto:israelcoimbra4142@gmail.com">
+              <a href="mailto:israelcoimbra4142@gmail.com" aria-label={t.hero.email}>
               <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
               </a>
             </Button>
@@ -123,7 +129,7 @@ export const Hero = () => {
               onClick={scrollToProjects}
               className="px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base bg-foreground text-background hover:bg-foreground/90 transition-smooth active:scale-95 shadow-apple hover:shadow-luxury"
             >
-              Ver Projetos
+              {t.hero.viewProjects}
             </Button>
           </div>
         </div>

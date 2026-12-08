@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/i18n/useLanguage";
 
 import sistemaNotasImage from '@/assets/images/sistemaNotasImage.png'
 import cadeado from '@/assets/images/cadeado.png'
@@ -64,9 +65,12 @@ const projects: Project[] = [
   },
 ];
 
-const categories = ["Todos", "Full Stack", "Frontend", "Backend", "Outros"];
+const categories = ["all", "Full Stack", "Frontend", "Backend", "Outros"] as const;
+type CategoryKey = (typeof categories)[number];
 
 function ProjectCard({ project }: { project: Project }) {
+  const { t } = useLanguage();
+  const text = t.projects.items[project.id] ?? project;
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -104,20 +108,20 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="relative h-48 overflow-hidden">
          <img 
                 src={project.image} 
-                alt={project.title} 
+                alt={text.title}
                 className="w-[100%] h-[100%] object-cover rounded-lg shadow-2xl transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-1 z-10"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60" />
             <Badge className="absolute top-3 right-3 bg-black/60 backdrop-blur-md border-white/10 z-20">
-                {project.category}
+                {t.projects.categories[project.category]}
             </Badge>
         </div>
 
         <div className="flex flex-col flex-grow p-6 space-y-4">
             <div>
-                <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
+                <h3 className="text-xl font-bold text-white mb-2">{text.title}</h3>
                 <p className="text-gray-400 text-sm line-clamp-2 leading-relaxed">
-                    {project.description}
+                    {text.description}
                 </p>
             </div>
 
@@ -133,13 +137,13 @@ function ProjectCard({ project }: { project: Project }) {
                 <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex-1">
                     <Button variant="outline" size="sm" className="w-full border-white/10 bg-white/5 hover:bg-white/20 hover:text-white transition-colors">
                         <Github className="mr-2 h-4 w-4" />
-                        Code
+                        {t.projects.code}
                     </Button>
                 </a>
                 <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex-1">
                     <Button size="sm" className="w-full bg-white text-black hover:bg-gray-200 transition-colors">
                         <ExternalLink className="mr-2 h-4 w-4" />
-                        Demo
+                        {t.projects.demo}
                     </Button>
                 </a>
             </div>
@@ -150,10 +154,11 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export const Projects = () => {
-  const [activeCategory, setActiveCategory] = useState("Todos");
+  const { t } = useLanguage();
+  const [activeCategory, setActiveCategory] = useState<CategoryKey>("all");
 
-  const filteredProjects = projects.filter(project => 
-    activeCategory === "Todos" ? true : project.category === activeCategory
+  const filteredProjects = projects.filter(project =>
+    activeCategory === "all" ? true : project.category === activeCategory
   );
 
   return (
@@ -162,10 +167,10 @@ export const Projects = () => {
        <div className="max-w-7xl mx-auto space-y-12">
         <div className="text-center space-y-4">
           <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-            Projetos Selecionados
+            {t.projects.title}
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            Explore uma coleção de aplicações desenvolvidas com foco em performance e experiência do usuário.
+            {t.projects.subtitle}
           </p>
         </div>
 
@@ -181,7 +186,7 @@ export const Projects = () => {
                   : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white"
               )}
             >
-              {category}
+              {t.projects.categories[category]}
             </button>
           ))}
         </div>
@@ -199,14 +204,14 @@ export const Projects = () => {
 
         {filteredProjects.length === 0 && (
             <div className="text-center py-20 text-gray-500">
-                Nenhum projeto encontrado nesta categoria.
+                {t.projects.empty}
             </div>
         )}
 
         <div className="text-center pt-12">
             <Button variant="ghost" className="text-gray-400 hover:text-white">
               <a href="https://github.com/IsraelPina32?tab=repositories" target="_blank" rel="noopener noreferrer">
-                Ver repositório completo no GitHub 
+                {t.projects.allRepos}
               </a>
               <Github className="ml-2 h-4 w-4"/>
             </Button>
