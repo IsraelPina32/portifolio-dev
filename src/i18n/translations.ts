@@ -14,7 +14,7 @@ const pt = {
     p2Before: "Atualmente, impulsiono a inovação na",
     p2After:
       ", orquestrando soluções que unem engenharia de precisão a uma estética refinada, garantindo excelência técnica e impacto real no usuário final.",
-    stack: "Tech Stack: React, Node.js, TypeScript, AWS, Docker, UI/UX Design.",
+    stack: "Tech Stack: React, Node.js, TypeScript, Java, AWS, Docker, UI/UX Design.",
   },
   technologies: {
     title: "Tecnologias",
@@ -134,7 +134,7 @@ const en: Translations = {
     p2Before: "I currently drive innovation at",
     p2After:
       ", orchestrating solutions that combine precision engineering with refined aesthetics, ensuring technical excellence and real impact for end users.",
-    stack: "Tech Stack: React, Node.js, TypeScript, AWS, Docker, UI/UX Design.",
+    stack: "Tech Stack: React, Node.js, TypeScript, Java, AWS, Docker, UI/UX Design.",
   },
   technologies: {
     title: "Technologies",
