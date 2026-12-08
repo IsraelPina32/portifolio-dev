@@ -197,6 +197,53 @@
     text-shadow: 0 2px 10px hsl(0 0% 0% / 0.5);
   }
 
+  /* Holograma: figura formada por linhas verticais de luz */
+  .hologram-glow {
+    filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 6px hsl(0 0% 90% / 0.55))
+      drop-shadow(0 0 22px hsl(0 0% 85% / 0.35));
+    animation: hologram-flicker 7s infinite steps(1, end);
+  }
+
+  .light-curtain {
+    background-image: repeating-linear-gradient(
+      90deg,
+      hsl(0 0% 88% / 0.09) 0 1px,
+      transparent 1px 7px
+    );
+  }
+
+  .light-floor {
+    background-image: radial-gradient(hsl(0 0% 88% / 0.45) 1px, transparent 1.6px);
+    background-size: 9px 7px;
+    transform: perspective(500px) rotateX(62deg);
+    transform-origin: bottom;
+  }
+
+  .light-beam {
+    animation: light-beam 6s ease-in-out infinite;
+  }
+
+  @keyframes hologram-flicker {
+    0%, 100% { opacity: 1; transform: translateX(0); }
+    42% { opacity: 0.86; }
+    43% { opacity: 1; transform: translateX(2px); }
+    44% { transform: translateX(0); }
+    71% { opacity: 0.9; }
+    72% { opacity: 1; }
+  }
+
+  @keyframes light-beam {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.8; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hologram-glow,
+    .light-beam {
+      animation: none;
+    }
+  }
+
   /* Swiper custom styles */
   .swiper-button-next,
   .swiper-button-prev {
