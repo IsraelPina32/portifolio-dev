@@ -1,42 +1,15 @@
 import { Card } from "@/components/ui/card";
-import { Building2, Briefcase, Trophy, FileText, Trees } from "lucide-react";
+import { Building2, Briefcase, Trophy, Trees } from "lucide-react";
 
-const experiences = [
-  {
-    icon: Building2,
-    company: "Nord Dev",
-    role: "Full Stack Developer",
-    location: "Fortaleza, Ceará",
-    description: "Desenvolvendo aplicações full-stack de alta performance, com foco em arquitetura escalável, experiência do usuário e melhores práticas de desenvolvimento.",
-    technologies: ["React", "TypeScript", "Next.js", "Tailwind", "Express.js", "SQL", "Python", "Docker"]
-  },
-  {
-    icon: Briefcase,
-    company: "Landing Page Advocacia",
-    role: "Desenvolvimento Web & Hospedagem",
-    location: "Projeto Freelance",
-    description: "Desenvolvimento e entrega de landing page profissional para escritório de advocacia, incluindo hospedagem e manutenção contínua.",
-    technologies: ["HTML", "CSS", "JavaScript", "Hospedagem Hostinger"]
-  },
-  {
-    icon: Trophy,
-    company: "Museu Emilio",
-    role: "Mini Jogo Interativo & Artigo Web Media",
-    location: "Projeto com Concorrência • Rio de Janeiro",
-    description: "Criação de mini jogo interativo para o Museu Emilio, desenvolvido em ambiente de concorrência, proporcionando experiência educativa e engajadora aos visitantes. Produção de artigo técnico para a Web Media.",
-    technologies: ["JavaScript", "React"]
-  },
-  {
-    icon: Trees,
-    company: "Amazônia IA",
-    role: "Machine Learning & Desenvolvimento Full Stack",
-    location: "Projeto de IA • Amazônia Legal",
-    description: "Aplicação web que compara imagens de satélite (NASA GIBS / Sentinel-2) para detectar mudanças na vegetação e prevê o risco de desmatamento, garimpo e queimadas para os próximos 6 meses em 168 mil células de 5 km de toda a Amazônia. Modelos de rede neural (MLP) e LightGBM treinados com alertas do DETER/INPE, com validação temporal rigorosa, e um assistente com Gemini que explica os resultados.",
-    technologies: ["Python", "Flask", "PyTorch", "LightGBM", "scikit-learn", "OpenCV", "Rasterio", "SQLite", "Gemini API"]
-  }
-];
+import { useLanguage } from "@/i18n/useLanguage";
+
+// Ícones na mesma ordem dos itens de t.experience.items (textos em src/i18n/translations.ts)
+const icons = [Building2, Briefcase, Trophy, Trees];
 
 export const Experience = () => {
+  const { t } = useLanguage();
+  const experiences = t.experience.items.map((item, i) => ({ ...item, icon: icons[i] ?? Briefcase }));
+
   return (
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-background relative overflow-hidden">
       {/* Decorative Elements */}
@@ -45,7 +18,7 @@ export const Experience = () => {
       <div className="max-w-6xl mx-auto space-y-8 sm:space-y-12">
         <div className="text-center space-y-4 animate-fade-in">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-            Experiência
+            {t.experience.title}
           </h2>
           <div className="h-px w-12 sm:w-16 mx-auto bg-gradient-to-r from-transparent via-brand to-transparent" />
         </div>

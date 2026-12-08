@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Code2, FileType, FileJson, Code, Server, Database, Container } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useLanguage } from "@/i18n/useLanguage";
 
 const technologies: { name: string; category: string; icon: LucideIcon }[] = [
   { name: "React", category: "Frontend", icon: Code2 },
@@ -14,12 +15,14 @@ const technologies: { name: string; category: string; icon: LucideIcon }[] = [
 ];
 
 export const Technologies = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 gradient-elegant">
       <div className="max-w-6xl mx-auto space-y-8 sm:space-y-12">
         <div className="text-center space-y-4 animate-fade-in">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-            Tecnologias
+            {t.technologies.title}
           </h2>
           <div className="h-px w-12 sm:w-16 mx-auto bg-gradient-to-r from-transparent via-brand to-transparent" />
         </div>
@@ -45,7 +48,7 @@ export const Technologies = () => {
                       variant="secondary" 
                       className="font-light bg-foreground/10 text-foreground/80 transition-smooth border border-foreground/20"
                     >
-                      {tech.category}
+                      {t.technologies.categories[tech.category as keyof typeof t.technologies.categories] ?? tech.category}
                     </Badge>
                   </div>
                 </div>

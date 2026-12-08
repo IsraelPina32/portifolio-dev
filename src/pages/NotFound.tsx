@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useLanguage } from '@/i18n/useLanguage';
 
 const NotFound = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const canvasRef = useRef(null);
  
   const [glitchActive, setGlitchActive] = useState(false);
@@ -106,7 +108,7 @@ const NotFound = () => {
         </p>
         
         <p className="text-gray-300 mb-8 text-sm px-4">
-          A rota <span className="text-white bg-[#FF2800]/20 px-1 border border-[#FF2800]/50 rounded text-xs break-all font-mono inline-block align-middle max-w-full">{location.pathname === '/' ? '/unknown-sector' : location.pathname}</span> não existe nesta realidade.
+          {t.notFound.routeBefore} <span className="text-white bg-[#FF2800]/20 px-1 border border-[#FF2800]/50 rounded text-xs break-all font-mono inline-block align-middle max-w-full">{location.pathname === '/' ? '/unknown-sector' : location.pathname}</span> {t.notFound.routeAfter}
         </p>
 
         {/* Cyberpunk Button */}
@@ -115,7 +117,7 @@ const NotFound = () => {
           className="group relative px-8 py-3 bg-transparent text-white font-bold uppercase tracking-wider overflow-hidden border border-white hover:border-[#FF2800] transition-colors duration-300 rounded-xl"
         >
           <span className="relative z-10 group-hover:text-[#FF2800] transition-colors duration-300">
-            Retornar à Base
+            {t.notFound.back}
           </span>
           
           {/* Hover Fill Effect */}
