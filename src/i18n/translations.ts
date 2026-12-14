@@ -66,6 +66,7 @@ const pt = {
   },
   experience: {
     title: "Experiência",
+    team: "Participantes",
     items: [
       {
         company: "Nord Dev",
@@ -84,12 +85,13 @@ const pt = {
         technologies: ["HTML", "CSS", "JavaScript", "Hospedagem Hostinger"],
       },
       {
-        company: "Museu Emilio",
-        role: "Mini Jogo Interativo & Artigo Web Media",
-        location: "Projeto com Concorrência • Rio de Janeiro",
+        company: "Beasts Mini Game 3D",
+        role: "Mini Jogo 3D Interativo & Artigo Web Media",
+        location: "Museu Emílio Goeldi • 1º lugar na Web Media, Rio de Janeiro",
         description:
-          "Criação de mini jogo interativo para o Museu Emilio, desenvolvido em ambiente de concorrência, proporcionando experiência educativa e engajadora aos visitantes. Produção de artigo técnico para a Web Media.",
-        technologies: ["JavaScript", "React"],
+          "Criação do Beasts, um mini jogo 3D interativo para o Museu Emílio Goeldi, em que crianças exploram criaturas pré-históricas brasileiras. O projeto concorreu e conquistou o 1º lugar na Web Media, no Rio de Janeiro, com artigo técnico publicado. O layout foi criado no Figma e o 3D, desenvolvido com Three.js.",
+        technologies: ["JavaScript", "React", "Three.js", "React Three Fiber", "Figma"],
+        team: ["Israel Pina", "Amanda Meneghini"],
       },
       {
         company: "Amazônia IA",
@@ -186,6 +188,7 @@ const en: Translations = {
   },
   experience: {
     title: "Experience",
+    team: "Team",
     items: [
       {
         company: "Nord Dev",
@@ -204,12 +207,13 @@ const en: Translations = {
         technologies: ["HTML", "CSS", "JavaScript", "Hostinger Hosting"],
       },
       {
-        company: "Museu Emilio",
-        role: "Interactive Mini Game & Web Media Article",
-        location: "Competitive Project • Rio de Janeiro",
+        company: "Beasts Mini Game 3D",
+        role: "Interactive 3D Mini Game & Web Media Article",
+        location: "Emílio Goeldi Museum • 1st place at Web Media, Rio de Janeiro",
         description:
-          "Built an interactive mini game for the Emilio Museum, developed in a competitive setting, delivering an educational and engaging experience for visitors. Wrote a technical article for Web Media.",
-        technologies: ["JavaScript", "React"],
+          "Built Beasts, an interactive 3D mini game for the Emílio Goeldi Museum where children explore prehistoric Brazilian creatures. The project competed and won 1st place at Web Media in Rio de Janeiro, with a published technical article. The layout was designed in Figma and the 3D was built with Three.js.",
+        technologies: ["JavaScript", "React", "Three.js", "React Three Fiber", "Figma"],
+        team: ["Israel Pina", "Amanda Meneghini"],
       },
       {
         company: "Amazônia IA",

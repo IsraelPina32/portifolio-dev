@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Building2, Briefcase, Trophy, Trees } from "lucide-react";
+import { Building2, Briefcase, Trophy, Trees, Users } from "lucide-react";
 
 import { useLanguage } from "@/i18n/useLanguage";
 
@@ -55,6 +55,16 @@ export const Experience = () => {
                   <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-light">
                     {exp.description}
                   </p>
+
+                  {exp.team && (
+                    <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Users className="h-4 w-4 text-brand shrink-0" aria-hidden="true" />
+                      <span>
+                        <span className="text-foreground/80">{t.experience.team}:</span>{" "}
+                        {exp.team.join(", ")}
+                      </span>
+                    </p>
+                  )}
 
                   {exp.technologies && (
                     <div className="flex flex-wrap gap-2 pt-2">
