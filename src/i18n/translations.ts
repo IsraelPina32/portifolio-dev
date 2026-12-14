@@ -48,8 +48,9 @@ const pt = {
         description: "Plataforma completa para gestão de conhecimento e anotações rápidas.",
       },
       2: {
-        title: "Mini Game Museu",
-        description: "Experiência gamificada educativa para o Museu Emílio Goeldi.",
+        title: "Beasts Mini Game 3D",
+        description:
+          "Jogo educativo em 3D para o Museu Emílio Goeldi, em que crianças exploram criaturas pré-históricas brasileiras, como o Smilodon e o Megatherium, em modelos 3D interativos.",
       },
       3: {
         title: "Pokedex",
@@ -167,8 +168,9 @@ const en: Translations = {
         description: "A complete platform for knowledge management and quick notes.",
       },
       2: {
-        title: "Museum Mini Game",
-        description: "A gamified educational experience for the Emílio Goeldi Museum.",
+        title: "Beasts Mini Game 3D",
+        description:
+          "An educational 3D game for the Emílio Goeldi Museum where children explore prehistoric Brazilian creatures, such as the Smilodon and the Megatherium, through interactive 3D models.",
       },
       3: {
         title: "Pokedex",

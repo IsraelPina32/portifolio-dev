@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from "@/i18n/useLanguage";
 
 import sistemaNotasImage from '@/assets/images/sistemaNotasImage.png'
-import cadeado from '@/assets/images/cadeado.png'
+import beasts from '@/assets/images/beasts.jpg'
 import pokedex from '@/assets/images/pokedex.png'
 import moviesPrimeImg from '@/assets/images/moviesPrimeImg.png'
 
@@ -35,13 +35,13 @@ const projects: Project[] = [
   },
   {
     id: 2,
-    title: "Mini Game Museu",
-    description: "Experiência gamificada educativa para o Museu Emílio Goeldi.",
+    title: "Beasts Mini Game 3D",
+    description: "Jogo educativo em 3D para o Museu Emílio Goeldi.",
     category: "Frontend",
-    technologies: ["Next.js", "TypeScript", "Figma"],
-    image: cadeado,
-    github: "https://github.com/IsraelPina32/museu-emilio-goeldi",
-    demo: "#",
+    technologies: ["React", "Three.js", "React Three Fiber", "Vite"],
+    image: beasts,
+    github: "https://github.com/IsraelPina32/projeto-museu-emilio",
+    demo: "https://projeto-museu-emilio.vercel.app/",
   },
   {
     id: 3,
