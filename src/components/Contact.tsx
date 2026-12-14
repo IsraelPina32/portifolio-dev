@@ -26,7 +26,7 @@ export const Contact = () => {
           <Button
             asChild
             variant="outline"
-            className="w-full sm:w-auto px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base bg-brand hover:bg-brand-dark hover:shadow-brand transition-elegant"
+            className="w-full sm:w-auto px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base bg-brand text-brand-foreground hover:bg-brand-light hover:shadow-brand transition-elegant"
           >
             <a href="mailto:israelcoimbra4142@gmail.com">
             <Mail className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />

@@ -4,32 +4,42 @@
 
 @layer base {
   :root {
-    /* Dark Elegance - Batman-inspired Sophisticated Palette */
-    --background: 0 0% 8%;
-    --foreground: 0 0% 95%;
+    /* Dark Elegance: pretos levemente quentes, cinzas e cobre vivo */
+    --background: 25 10% 6%;
+    --foreground: 30 8% 95%;
 
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 95%;
+    --card: 25 8% 10%;
+    --card-foreground: 30 8% 95%;
 
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 25 8% 10%;
+    --popover-foreground: 30 8% 95%;
 
-    --primary: 0 0% 95%;
-    --primary-foreground: 0 0% 8%;
+    --primary: 30 8% 95%;
+    --primary-foreground: 25 10% 6%;
 
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 25 6% 14%;
+    --secondary-foreground: 30 8% 95%;
 
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 25 5% 18%;
+    --muted-foreground: 30 5% 62%;
 
-    --accent: 25 45% 40%;
-    --accent-foreground: 0 0% 95%;
+    --accent: 28 65% 48%;
+    --accent-foreground: 30 8% 95%;
 
-    --brand: 25 50% 45%;
-    --brand-foreground: 0 0% 95%;
-    --brand-light: 25 40% 60%;
-    --brand-dark: 25 60% 28%;
+    /* Cobre/âmbar: destaque principal */
+    --brand: 28 75% 55%;
+    --brand-foreground: 25 10% 6%;
+    --brand-light: 32 90% 65%;
+    --brand-dark: 25 65% 32%;
+
+    /* Dourado das conquistas (selos de prêmio) */
+    --award: 42 95% 58%;
+
+    /* Segundo destaque: verde-Amazônia (usar pouco, em detalhes) */
+    --amazon: 155 45% 45%;
+
+    /* Ciano holográfico: só na Home, no brilho do holograma */
+    --holo: 190 70% 60%;
 
     --navy: 220 60% 25%;
     --navy-foreground: 0 0% 95%;
@@ -39,17 +49,17 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 95%;
 
-    --border: 0 0% 22%;
-    --input: 0 0% 22%;
-    --ring: 25 50% 45%;
+    --border: 25 6% 20%;
+    --input: 25 6% 20%;
+    --ring: 28 75% 55%;
 
     --radius: 0.5rem;
 
     /* Dark Elegant Gradients */
-    --gradient-elegant: linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 15%));
-    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 12%), hsl(0 0% 8%));
-    --gradient-brand: linear-gradient(135deg, hsl(25 50% 45%), hsl(25 60% 28%));
-    --gradient-brand-subtle: linear-gradient(180deg, hsl(25 40% 60% / 0.1), hsl(25 50% 45% / 0.05));
+    --gradient-elegant: linear-gradient(135deg, hsl(25 10% 6%), hsl(25 6% 14%));
+    --gradient-subtle: linear-gradient(180deg, hsl(25 8% 10%), hsl(25 10% 6%));
+    --gradient-brand: linear-gradient(135deg, hsl(32 90% 60%), hsl(25 65% 38%));
+    --gradient-brand-subtle: linear-gradient(180deg, hsl(32 90% 65% / 0.1), hsl(28 75% 55% / 0.05));
     --gradient-navy: linear-gradient(135deg, hsl(220 60% 25%), hsl(220 70% 15%));
     --gradient-hero: radial-gradient(ellipse at top, hsl(220 60% 15%) 0%, hsl(0 0% 6%) 50%, hsl(0 0% 8%) 100%);
     
@@ -57,8 +67,8 @@
     --shadow-elegant: 0 4px 8px 0 hsl(0 0% 0% / 0.4), 0 2px 4px -2px hsl(0 0% 0% / 0.3);
     --shadow-card: 0 8px 16px -4px hsl(0 0% 0% / 0.5), 0 4px 8px -4px hsl(0 0% 0% / 0.4);
     --shadow-luxury: 0 20px 40px -15px hsl(0 0% 0% / 0.6);
-    --shadow-brand: 0 15px 35px -10px hsl(25 50% 45% / 0.4);
-    --shadow-glow: 0 0 30px hsl(25 50% 45% / 0.3);
+    --shadow-brand: 0 15px 35px -10px hsl(28 75% 55% / 0.4);
+    --shadow-glow: 0 0 30px hsl(28 75% 55% / 0.3);
     --shadow-apple: 0 2px 8px 0 hsl(0 0% 0% / 0.12), 0 20px 32px 0 hsl(0 0% 0% / 0.14), 0 0 1px 0 hsl(0 0% 0% / 0.04);
     
     /* Refined Animations */
@@ -81,23 +91,23 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(0 0% 8%);
+    background: hsl(25 10% 6%);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, hsl(0 0% 10%) 0%, hsl(25 45% 20%) 100%);
+    background: linear-gradient(180deg, hsl(25 8% 12%) 0%, hsl(28 60% 28%) 100%);
     border-radius: 6px;
-    border: 2px solid hsl(0 0% 8%);
+    border: 2px solid hsl(25 10% 6%);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, hsl(0 0% 15%) 0%, hsl(25 50% 30%) 100%);
+    background: linear-gradient(180deg, hsl(25 8% 16%) 0%, hsl(28 70% 40%) 100%);
   }
 
   /* Firefox scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: hsl(25 45% 20%) hsl(0 0% 8%);
+    scrollbar-color: hsl(28 60% 28%) hsl(25 10% 6%);
   }
 }
 
@@ -199,8 +209,9 @@
 
   /* Holograma: figura formada por linhas verticais de luz */
   .hologram-glow {
+    /* núcleo cinza claro + halo externo em ciano holográfico */
     filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 6px hsl(0 0% 90% / 0.55))
-      drop-shadow(0 0 22px hsl(0 0% 85% / 0.35));
+      drop-shadow(0 0 3px hsl(var(--holo) / 0.7)) drop-shadow(0 0 26px hsl(var(--holo) / 0.55));
     animation: hologram-flicker 7s infinite steps(1, end);
   }
 

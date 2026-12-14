@@ -3,12 +3,22 @@ import { Building2, Briefcase, Trophy, Trees, Users } from "lucide-react";
 
 import { useLanguage } from "@/i18n/useLanguage";
 
-// Ícones na mesma ordem dos itens de t.experience.items (textos em src/i18n/translations.ts)
+// Ícones e cor do ícone na mesma ordem dos itens de t.experience.items (textos em src/i18n/translations.ts)
 const icons = [Building2, Briefcase, Trophy, Trees];
+const iconStyles = [
+  "bg-brand/10 group-hover:bg-brand/20 text-brand group-hover:text-brand-light",
+  "bg-brand/10 group-hover:bg-brand/20 text-brand group-hover:text-brand-light",
+  "bg-award/10 group-hover:bg-award/20 text-award",
+  "bg-amazon/10 group-hover:bg-amazon/20 text-amazon",
+];
 
 export const Experience = () => {
   const { t } = useLanguage();
-  const experiences = t.experience.items.map((item, i) => ({ ...item, icon: icons[i] ?? Briefcase }));
+  const experiences = t.experience.items.map((item, i) => ({
+    ...item,
+    icon: icons[i] ?? Briefcase,
+    iconStyle: iconStyles[i] ?? iconStyles[0],
+  }));
 
   return (
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-background relative overflow-hidden">
@@ -34,10 +44,16 @@ export const Experience = () => {
               >
                 <div className="space-y-4">
                   <div className="flex flex-col sm:flex-row items-start gap-4">
-                    <div className="p-3 rounded-full bg-brand/10 hover-scale group-hover:bg-brand/20 transition-smooth">
-                      <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-brand group-hover:text-brand-light transition-smooth" />
+                    <div className={`p-3 rounded-full hover-scale transition-smooth ${exp.iconStyle}`}>
+                      <Icon className="h-5 w-5 sm:h-6 sm:w-6 transition-smooth" />
                     </div>
                     <div className="flex-1 space-y-2">
+                      {exp.award && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-award/40 bg-award/10 px-3 py-1 text-xs font-medium text-award shadow-[0_0_18px_hsl(var(--award)/0.25)]">
+                          <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                          {exp.award}
+                        </span>
+                      )}
                       <h3 className="text-xl sm:text-2xl font-semibold group-hover:text-brand transition-smooth">
                         {exp.company}
                       </h3>

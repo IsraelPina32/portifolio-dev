@@ -92,6 +92,7 @@ const pt = {
           "Criação do Beasts, um mini jogo 3D interativo para o Museu Emílio Goeldi, em que crianças exploram criaturas pré-históricas brasileiras. O projeto concorreu e conquistou o 1º lugar na Web Media, no Rio de Janeiro, com artigo técnico publicado. O layout foi criado no Figma e o 3D, desenvolvido com Three.js.",
         technologies: ["JavaScript", "React", "Three.js", "React Three Fiber", "Figma"],
         team: ["Israel Pina", "Amanda Meneghini"],
+        award: "1º lugar • Web Media",
       },
       {
         company: "Amazônia IA",
@@ -214,6 +215,7 @@ const en: Translations = {
           "Built Beasts, an interactive 3D mini game for the Emílio Goeldi Museum where children explore prehistoric Brazilian creatures. The project competed and won 1st place at Web Media in Rio de Janeiro, with a published technical article. The layout was designed in Figma and the 3D was built with Three.js.",
         technologies: ["JavaScript", "React", "Three.js", "React Three Fiber", "Figma"],
         team: ["Israel Pina", "Amanda Meneghini"],
+        award: "1st place • Web Media",
       },
       {
         company: "Amazônia IA",

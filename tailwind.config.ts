@@ -49,6 +49,9 @@ export default {
           light: "hsl(var(--brand-light))",
           dark: "hsl(var(--brand-dark))",
         },
+        award: "hsl(var(--award))",
+        amazon: "hsl(var(--amazon))",
+        holo: "hsl(var(--holo))",
         navy: {
           DEFAULT: "hsl(var(--navy))",
           foreground: "hsl(var(--navy-foreground))",
