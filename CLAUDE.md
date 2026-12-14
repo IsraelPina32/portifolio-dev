@@ -67,7 +67,13 @@ Ordem das seções: Hero → About → Technologies → Projects (`id="projects"
 
 ## Design
 
-- Tema escuro elegante: fundo quase preto, texto cinza claro e destaque `brand`, que é **bronze/cobre** `hsl(25 50% 45%)` (não é cinza).
+- Tema escuro elegante: fundo quase preto **levemente quente** (`--background: 25 10% 6%`), texto cinza claro e destaque
+  `brand`, que é **cobre/âmbar vivo** `hsl(28 75% 55%)` (`brand-light` para brilhos e hover). Texto sobre `bg-brand` é escuro (`text-brand-foreground`).
+- Cores extras (tokens em `src/index.css`, classes no Tailwind), usadas **com moderação**:
+  - `award` (dourado `hsl(42 95% 58%)`): selos de conquista, como o "1º lugar • Web Media" (campo `award` em `t.experience.items`);
+  - `amazon` (verde-Amazônia `hsl(155 45% 45%)`): detalhes ligados à Amazônia, como o ícone do card Amazônia IA;
+  - `holo` (ciano `hsl(190 70% 60%)`): **só na Home**, no halo do holograma (`.hologram-glow`).
+- No card de Experiência, a cor do ícone de cada item fica no array `iconStyles` de `Experience.tsx`, na mesma ordem dos itens.
 - A Home é um holograma em **cinza claro**: fundo com cortina de luz e chuva Matrix, e uma androide feita de
   **camadas de código** em linhas verticais de luz. Os olhos são **marrom bem leve**, o cabelo é **chanel curto** e
   a cabeça segue o mouse em 3D dentro da seção.
